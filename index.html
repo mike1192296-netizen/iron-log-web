@@ -16,10 +16,15 @@
 .muscle-key .prime::before,.muscle-key .assist::before{content:"";display:inline-block;border-radius:3px;width:9px;height:9px;margin-right:5px}
 .muscle-key .prime::before{background:#daff60}.muscle-key .assist::before{background:#56c6ff}
 
+
+.iron-tip{padding:8px 10px;border-left:3px solid var(--accent);margin:9px 0 5px;background:#202630;border-radius:0 7px 7px 0;line-height:1.55;color:var(--text);overflow-wrap:anywhere}
+.iron-tip:empty{display:none}
+.iron-backup-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.iron-backup-buttons button{flex:1 1 135px;min-height:44px}
 </style></head><body><main><header class="top"><div><div class="sub">TRAIN SMARTER</div><div class="logo">IRON LOG<span style="color:var(--accent)">.</span></div></div><div class="date" id="date"></div></header>
-<section id="workout"><h1>今日も、積み上げる。</h1><p>セット記録は一瞬。成長は数字で追う。</p><div class="card"><div class="flex"><span class="eyebrow">NOW TRAINING</span><span class="tiny" id="setcount">本日 0 SETS</span></div><div class="exercise"><select id="exercise"><option>ベンチプレス</option><option>スクワット</option><option>デッドリフト</option><option>ショルダープレス</option><option>ラットプルダウン</option><option>ダンベルカール</option></select><button class="secondary" id="addExercise" title="種目追加">＋</button></div><details id="workoutAnatomy" class="muscle-map"><summary id="workoutMuscleTitle">鍛える筋肉</summary><div id="workoutMuscleDrawings"></div><div id="workoutMuscleKey" class="tiny muscle-key"></div><p class="tiny">一般的なフォームでの目安。姿勢や握り方で変わります。</p></details><div class="tiny" id="menuProgress" aria-live="polite"></div><div class="tiny" id="activeMenuInfo">メニュー未選択（自由記録）</div><button class="secondary" id="nextMenuItem" style="margin:8px 0">次の種目へ →</button><div class="tiny" id="previous">前回の記録：なし</div><div class="metrics"><div class="metric"><label>WEIGHT / 重量</label><div><span class="number" id="weight">60</span><span class="unit">kg</span></div><div class="step"><button data-field="weight" data-delta="-2.5">−2.5</button><button data-field="weight" data-delta="2.5">＋2.5</button></div><button class="secondary" id="editWeight" style="margin-top:8px">重量を直接入力</button></div><div class="metric"><label>REPS / 回数</label><div><span class="number" id="reps">10</span><span class="unit">回</span></div><div class="step"><button data-field="reps" data-delta="-1">−1</button><button data-field="reps" data-delta="1">＋1</button></div><button class="secondary" id="editReps" style="margin-top:8px">回数を直接入力</button></div></div><div class="flex"><span class="eyebrow">RIR / あと何回できた？</span><span class="tiny" id="rirLabel">2 回</span></div><div class="chips" id="rirChips"><button class="chip" data-rir="0">0</button><button class="chip" data-rir="1">1</button><button class="chip selected" data-rir="2">2</button><button class="chip" data-rir="3">3</button><button class="chip" data-rir="4">4+</button></div><textarea id="memo" placeholder="フォーム・感覚・失敗の理由をメモ（任意）"></textarea><div class="chips"><button class="chip" id="failToggle">失敗セットとして記録</button><button class="chip" id="voiceBtn">🎙 音声操作</button><button class="chip" id="speakToggle">🔊 読み上げ ON</button></div><div class="tiny" id="voiceStatus" aria-live="polite">マイクを押して「ベンチプレス100キロ8回」などと話せます</div><button class="primary" id="save" style="position:sticky;bottom:70px;z-index:5;box-shadow:0 8px 25px #0008">✓ セット完了・休憩開始</button></div><div class="card"><div class="flex"><span class="eyebrow">REST TIMER</span><span class="tiny">目標 <select id="restTarget" style="width:auto;padding:5px"><option value="60">60秒</option><option value="90" selected>90秒</option><option value="120">120秒</option><option value="180">180秒</option><option value="240">240秒</option></select></span></div><div class="timer" id="timer">01:30</div><div class="flex"><button class="secondary" id="timerStart">開始 / 停止</button><button class="secondary" id="timerReset">リセット</button><button class="secondary" id="timerExtend">＋30秒</button></div></div><div class="card"><div class="flex"><span class="eyebrow">TODAY'S SETS</span><button class="secondary" id="undo">直前を取り消す</button></div><div id="todayRows" class="tiny" style="margin-top:10px">まだ記録はありません</div></div></section>
+<section id="workout"><h1>今日も、積み上げる。</h1><p>セット記録は一瞬。成長は数字で追う。</p><div class="card"><div class="flex"><span class="eyebrow">NOW TRAINING</span><span class="tiny" id="setcount">本日 0 SETS</span></div><div class="exercise"><select id="exercise"><option>ベンチプレス</option><option>スクワット</option><option>デッドリフト</option><option>ショルダープレス</option><option>ラットプルダウン</option><option>ダンベルカール</option></select><button class="secondary" id="addExercise" title="種目追加">＋</button></div><details id="workoutAnatomy" class="muscle-map"><summary id="workoutMuscleTitle">鍛える筋肉</summary><div id="workoutMuscleDrawings"></div><div id="workoutMuscleKey" class="tiny muscle-key"></div><div id="workoutTip" class="iron-tip tiny"></div><p class="tiny">一般的なフォームでの目安。姿勢や握り方で変わります。</p></details><div class="tiny" id="menuProgress" aria-live="polite"></div><div class="tiny" id="activeMenuInfo">メニュー未選択（自由記録）</div><button class="secondary" id="nextMenuItem" style="margin:8px 0">次の種目へ →</button><div class="tiny" id="previous">前回の記録：なし</div><div class="metrics"><div class="metric"><label>WEIGHT / 重量</label><div><span class="number" id="weight">60</span><span class="unit">kg</span></div><div class="step"><button data-field="weight" data-delta="-2.5">−2.5</button><button data-field="weight" data-delta="2.5">＋2.5</button></div><button class="secondary" id="editWeight" style="margin-top:8px">重量を直接入力</button></div><div class="metric"><label>REPS / 回数</label><div><span class="number" id="reps">10</span><span class="unit">回</span></div><div class="step"><button data-field="reps" data-delta="-1">−1</button><button data-field="reps" data-delta="1">＋1</button></div><button class="secondary" id="editReps" style="margin-top:8px">回数を直接入力</button></div></div><div class="flex"><span class="eyebrow">RIR / あと何回できた？</span><span class="tiny" id="rirLabel">2 回</span></div><div class="chips" id="rirChips"><button class="chip" data-rir="0">0</button><button class="chip" data-rir="1">1</button><button class="chip selected" data-rir="2">2</button><button class="chip" data-rir="3">3</button><button class="chip" data-rir="4">4+</button></div><textarea id="memo" placeholder="フォーム・感覚・失敗の理由をメモ（任意）"></textarea><div class="chips"><button class="chip" id="failToggle">失敗セットとして記録</button><button class="chip" id="voiceBtn">🎙 音声操作</button><button class="chip" id="speakToggle">🔊 読み上げ ON</button></div><div class="tiny" id="voiceStatus" aria-live="polite">マイクを押して「ベンチプレス100キロ8回」などと話せます</div><button class="primary" id="save" style="position:sticky;bottom:70px;z-index:5;box-shadow:0 8px 25px #0008">✓ セット完了・休憩開始</button></div><div class="card"><div class="flex"><span class="eyebrow">REST TIMER</span><span class="tiny">目標 <select id="restTarget" style="width:auto;padding:5px"><option value="60">60秒</option><option value="90" selected>90秒</option><option value="120">120秒</option><option value="180">180秒</option><option value="240">240秒</option></select></span></div><div class="timer" id="timer">01:30</div><div class="flex"><button class="secondary" id="timerStart">開始 / 停止</button><button class="secondary" id="timerReset">リセット</button><button class="secondary" id="timerExtend">＋30秒</button></div></div><div class="card"><div class="flex"><span class="eyebrow">TODAY'S SETS</span><button class="secondary" id="undo">直前を取り消す</button></div><div id="todayRows" class="tiny" style="margin-top:10px">まだ記録はありません</div></div></section>
 <section id="menus" class="hide"><h1>メニューを組む。</h1><p>曜日別・部位別のルーティンを作成し、記録画面へ呼び出せる。</p><div class="card"><div class="eyebrow">MENU EDITOR</div><input id="menuName" placeholder="メニュー名（例：胸・三頭）" style="width:100%;margin:10px 0"/><div class="flex"><select id="menuDay"><option value="">曜日指定なし</option><option>月</option><option>火</option><option>水</option><option>木</option><option>金</option><option>土</option><option>日</option></select><button class="secondary" id="newMenu">新規メニュー</button></div><div class="eyebrow" style="margin-top:14px">① 鍛える部位を選ぶ</div>
-<div id="pickerAnatomy" class="muscle-map"><p class="tiny">絵の筋肉か下のボタンをタップして、種目を絞る。</p><div id="menuMuscleDrawings"></div></div><div id="muscleButtons" style="display:flex;gap:7px;flex-wrap:wrap;margin:10px 0"></div>
+<div id="pickerAnatomy" class="muscle-map"><p class="tiny">絵をタップすると筋肉ごとのコツと種目。下のボタンでは部位全体を選べる。</p><div id="menuMuscleDrawings"></div><div id="menuTip" class="iron-tip tiny" aria-live="polite"></div><a class="tiny" href="https://www.nasm.org/resource-center/exercise-library" target="_blank" rel="noopener noreferrer" style="color:var(--muted)">フォームの参考：NASM</a></div><div id="muscleButtons" style="display:flex;gap:7px;flex-wrap:wrap;margin:10px 0"></div>
 <div class="eyebrow">② 種目をタップして追加</div>
 <div id="exercisePicker" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0"></div>
 <div style="display:flex;gap:6px;margin:10px 0"><input id="customExercise" placeholder="独自の種目名" style="min-width:0;flex:1"/><button class="secondary" id="addCustomExercise">追加</button></div>
@@ -38,7 +43,7 @@
 </div>
 <div class="eyebrow">③ 重量・回数・セット数を調整（順番も変更可）</div>
 <div id="menuEditorRows" style="margin:12px 0"></div><button class="secondary" id="addMenuItem" style="width:100%">＋ 種目を追加</button><button class="primary" id="saveMenu" style="margin-top:12px">メニューを保存</button></div><div class="card"><div class="eyebrow">SAVED MENUS</div><div id="menuRows"></div></div></section>
-<section id="history" class="hide"><h1>トレーニング履歴</h1><p>積み重ねたセットを確認。</p><div class="card"><div class="flex"><span class="eyebrow">ALL RECORDS</span><button class="secondary" id="export">JSON保存</button></div><div id="historyRows" style="margin-top:12px"></div></div></section>
+<section id="history" class="hide"><h1>トレーニング履歴</h1><p>積み重ねたセットを確認。</p><div class="card"><div class="eyebrow">バックアップ・復元</div><p class="tiny">記録・保存済みメニュー・追加種目を1つのファイルに保存。復元では既存データを上書きしません。</p><div class="iron-backup-buttons"><button id="backupSave" type="button" class="primary">まとめて保存</button><button id="backupLoad" type="button" class="secondary">ファイルから復元</button></div><input id="backupFile" type="file" accept=".json,application/json" hidden><div class="tiny" id="backupStatus" role="status"></div></div><div class="card"><div class="flex"><span class="eyebrow">ALL RECORDS</span><button class="secondary" id="export">記録のみJSON保存</button></div><div id="historyRows" style="margin-top:12px"></div></div></section>
 <section id="analysis" class="hide"><h1>数字は嘘をつかない。</h1><p>記録に基づく簡易分析。</p><div class="card"><div class="statgrid"><div class="stat"><span class="eyebrow">TOTAL SETS</span><strong id="statSets">0</strong></div><div class="stat"><span class="eyebrow">TOTAL VOLUME</span><strong id="statVolume">0 kg</strong></div><div class="stat"><span class="eyebrow">EST. 1RM</span><strong id="stat1rm">—</strong></div><div class="stat"><span class="eyebrow">WORKOUT DAYS</span><strong id="statDays">0</strong></div></div><p style="margin-top:14px;margin-bottom:0">推定1RMはEpley式（重量 × (1 + 回数 / 30)）を使用。参考値であり実測最大重量とは異なります。</p></div></section></main>
 <nav><div><button data-page="menus">▦ メニュー</button><button class="on" data-page="workout">● 記録</button><button data-page="history">▤ 履歴</button><button data-page="analysis">▥ 分析</button></div></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -67,7 +72,7 @@ $('addExercise').onclick=()=>{let name=prompt('追加する種目名');if(!name|
  $('exercise').value=name;updatePrevious(true);refreshMenuProgress()};
 $('timerStart').onclick=()=>deadline!==null?stopTimer():startTimer(remaining||Number($('restTarget').value));$('timerReset').onclick=()=>{stopTimer();remaining=Number($('restTarget').value);updateTimer()};$('timerExtend').onclick=()=>{if(deadline!==null)deadline+=30000;else remaining+=30;updateTimer()};$('restTarget').onchange=()=>{if(deadline===null){remaining=Number($('restTarget').value);updateTimer()}};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('on',x===b));for(const p of ['workout','menus','history','analysis'])$(p).classList.toggle('hide',p!==b.dataset.page);render()});$('export').onclick=()=>{let blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ironlog-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 const MENUKEY='ironlog_menus_v1';
-const sessionRows=new Map();let menus=[],editingMenuId=null,menuItems=[],activeMenu=null,activeIndex=0,completedMenuSets={},selectedMuscle='胸';
+const sessionRows=new Map();let menus=[],editingMenuId=null,menuItems=[],activeMenu=null,activeIndex=0,completedMenuSets={},selectedMuscle='胸',selectedExactMuscle=null;
 try{menus=JSON.parse(localStorage.getItem(MENUKEY)||'[]');if(!Array.isArray(menus))menus=[]}catch{menus=[]}
 function commitMenus(next){if(!storeValue(MENUKEY,next))return false;menus=next;return true}
 const MUSCLES={
@@ -82,6 +87,9 @@ const MUSCLES={
 
 const MUSCLE_NAMES={"chest":"大胸筋","back":"広背筋・背中中央","traps":"僧帽筋","lower":"脊柱起立筋","shoulders":"三角筋","biceps":"上腕二頭筋","triceps":"上腕三頭筋","forearms":"前腕","abs":"腹直筋","obliques":"腹斜筋","hip":"腸腰筋など","glutes":"臀筋","quads":"太もも前","hamstrings":"太もも裏","calves":"ふくらはぎ"};
 const MUSCLE_CATEGORIES={"chest":"胸","back":"背中","traps":"背中","lower":"背中","shoulders":"肩","biceps":"腕","triceps":"腕","forearms":"腕","abs":"腹","obliques":"腹","hip":"脚","glutes":"脚","quads":"脚","hamstrings":"脚","calves":"脚"};
+const MUSCLE_TIPS={"chest":"腕立てなら、頭からかかとまで一直線。ひじを真横に張りすぎず、胸をゆっくり下ろす。","back":"ラットプルダウンは、手よりひじを脇へ引く意識。上体を振らず、戻しもゆっくり。","traps":"フェイスプルは、軽めでロープを顔の高さへ。肩をすくめず、肩甲骨を寄せる。","lower":"腰まわりはまずバードドッグ。対角の手足を伸ばしても、骨盤を傾けず腰を反らさない。","shoulders":"サイドレイズは、ひじを少し曲げて体の斜め前に上げる。反動を使わず肩の高さを目安に。","biceps":"カールはひじの位置を動かさず、体を振らない。下ろすときも重さをコントロール。","triceps":"プレスダウンはひじを脇に置いたまま。肩で押さず、ひじを伸ばしてロープを下げる。","forearms":"ファーマーズウォークは、手首をまっすぐにして歩く。握りがほどける前に重りを下ろす。","abs":"プランクは、息を止めずにお腹を締める。腰が落ちる前にセットを切る。","obliques":"サイドプランクは、ひじを肩の真下に置く。腰が落ちたり体が前にねじれたりしない範囲で。","hip":"レッグレイズは膝を曲げるところから。脚を下ろすのは、腰が反り始める手前まで。","glutes":"ヒップリフトは、足裏で床を押してお尻を上げる。腰を反らして高さを稼がない。","quads":"スクワットは足裏全体で床を押す。膝とつま先の向きをそろえ、姿勢を保てる深さで。","hamstrings":"ルーマニアンデッドリフトは、膝を軽く曲げてお尻を後ろへ。もも裏が伸びたら、背中を丸める前に戻す。","calves":"カーフレイズはかかとを上げて一瞬止める。弾まずゆっくり下ろす。ふらつくなら壁に手を添える。"};
+const CATEGORY_TIPS={"胸":"chest","背中":"back","脚":"quads","肩":"shoulders","腕":"biceps","腹":"abs","全身":""};
+const EXERCISE_TIPS={"ベンチプレス":"足裏を床につけ、肩甲骨をベンチに安定させる。バーを胸で跳ね返さず、コントロールして押す。","スクワット":"スクワットは足裏全体で床を押す。膝とつま先の向きをそろえ、姿勢を保てる深さで。","デッドリフト":"バーは体の近く。背中を丸めず床を押して立ち、最後に腰を反らせない。","ショルダープレス":"お腹を締め、腰を反らして押し上げない。左右同じ速さで戻す。","ラットプルダウン":"ラットプルダウンは、手よりひじを脇へ引く意識。上体を振らず、戻しもゆっくり。","ダンベルカール":"カールはひじの位置を動かさず、体を振らない。下ろすときも重さをコントロール。"};
 const MUSCLE_TARGETS=Object.create(null);
 for(const [main,assist,exercises] of [["chest","triceps shoulders","ベンチプレス|インクラインベンチプレス|ダンベルベンチプレス|インクラインダンベルプレス|ディップス|プッシュアップ|ワイドプッシュアップ|膝つきプッシュアップ"],["chest","shoulders","ダンベルフライ|ケーブルクロスオーバー|ペックデック"],["back","biceps forearms","懸垂|ラットプルダウン"],["back traps","biceps forearms shoulders","ベントオーバーロウ|シーテッドロウ|ワンハンドダンベルロウ|Tバーロウ"],["back","","ストレートアームプルダウン"],["glutes hamstrings lower","quads traps forearms","デッドリフト"],["glutes hamstrings","lower forearms","ルーマニアンデッドリフト"],["quads glutes","abs lower","スクワット|フロントスクワット|ブルガリアンスクワット|ランジ|自重スクワット|リバースランジ"],["quads glutes","","レッグプレス"],["quads","","レッグエクステンション"],["hamstrings","","レッグカール"],["calves","","カーフレイズ|片脚カーフレイズ"],["glutes","hamstrings","ヒップリフト"],["shoulders","triceps","ショルダープレス|ダンベルショルダープレス|パイクプッシュアップ|壁倒立キープ"],["shoulders","traps","サイドレイズ|リアレイズ|アップライトロウ|フェイスプル"],["shoulders","","フロントレイズ|アームサークル"],["biceps","forearms","バーベルカール|ダンベルカール|プリーチャーカール"],["biceps forearms","","ハンマーカール"],["triceps","","トライセプスプレスダウン|スカルクラッシャー|フレンチプレス"],["triceps","chest shoulders","ナローベンチプレス|ナロープッシュアップ|ダイヤモンドプッシュアップ"],["abs","obliques","クランチ|ケーブルクランチ|プランク|デッドバグ"],["hip abs","obliques","レッグレイズ|ハンギングレッグレイズ"],["abs","obliques shoulders back","アブローラー"],["obliques","abs","ロシアンツイスト"],["abs triceps","obliques shoulders","プランクアップダウン"],["lower glutes","hamstrings","スーパーマン|バックエクステンション"],["shoulders traps","back","リバーススノーエンジェル"],["quads glutes traps","hamstrings lower shoulders forearms","クリーン|スナッチ"],["quads glutes shoulders","triceps abs","スラスター"],["glutes hamstrings","lower abs forearms","ケトルベルスイング"],["quads glutes chest","abs shoulders triceps","バーピー"],["forearms traps","obliques glutes","ファーマーズウォーク"]]){
  const target=[main.split(' '),assist?assist.split(' '):[]];
@@ -107,6 +115,9 @@ function updateWorkoutAnatomy(){
  const toLabels=keys=>keys.map(k=>MUSCLE_NAMES[k]).join('・');
  $('workoutMuscleTitle').textContent=main.length?'鍛える筋肉：'+toLabels(main):'鍛える筋肉：未登録';
  paintAnatomy($('workoutMuscleDrawings'),main,assist);
+ const tip=$('workoutTip');
+ const own=Object.hasOwn(EXERCISE_TIPS,exercise)?EXERCISE_TIPS[exercise]:null;
+ tip.textContent=own?'ワンポイント：'+own:(main.length?MUSCLE_NAMES[main[0]]+'の種目例とコツ：'+MUSCLE_TIPS[main[0]]:'');
  const key=$('workoutMuscleKey');
  key.replaceChildren();
  if(!main.length){key.textContent='この種目の筋肉情報は未登録です。';return}
@@ -118,17 +129,24 @@ function updateWorkoutAnatomy(){
 }
 $('menuMuscleDrawings').addEventListener('click',event=>{
  const target=event.target.closest('[data-muscle]');
- if(target){selectedMuscle=MUSCLE_CATEGORIES[target.dataset.muscle];renderMusclePicker()}
+ if(target){selectedExactMuscle=target.dataset.muscle;selectedMuscle=MUSCLE_CATEGORIES[selectedExactMuscle];renderMusclePicker()}
 });
 updateWorkoutAnatomy();
 
 function addExerciseToMenu(name){if(!name)return;menuItems.push({exercise:name,sets:3,reps:10,weight:60,rest:90});menuEditor();toast(name+'を追加しました')}
 function renderMusclePicker(){
- paintAnatomy($('menuMuscleDrawings'),Object.keys(MUSCLE_CATEGORIES).filter(k=>selectedMuscle==='全身'||MUSCLE_CATEGORIES[k]===selectedMuscle));
+ const exact=selectedExactMuscle;
+ const tipKey=exact||CATEGORY_TIPS[selectedMuscle];
+ $('menuTip').textContent=tipKey?(exact?MUSCLE_NAMES[exact]:selectedMuscle)+'のコツ：'+MUSCLE_TIPS[tipKey]:'全身のコツ：まず軽い負荷で、動作をゆっくり。フォームを保てる範囲で回数や負荷を増やす。';
+ paintAnatomy($('menuMuscleDrawings'),exact?[exact]:Object.keys(MUSCLE_CATEGORIES).filter(k=>selectedMuscle==='全身'||MUSCLE_CATEGORIES[k]===selectedMuscle));
  const buttons=$('muscleButtons');buttons.replaceChildren();
- Object.keys(MUSCLES).forEach(m=>{const b=document.createElement('button');b.className='secondary';b.textContent=m;b.setAttribute('aria-pressed',String(selectedMuscle===m));b.style.cssText='flex:1 0 21%;min-height:43px;'+(selectedMuscle===m?'border:2px solid #8df0bc;':'');b.onclick=()=>{selectedMuscle=m;renderMusclePicker()};buttons.append(b)});
+ Object.keys(MUSCLES).forEach(m=>{const b=document.createElement('button');b.className='secondary';b.textContent=m;b.setAttribute('aria-pressed',String(!exact&&selectedMuscle===m));b.style.cssText='flex:1 0 21%;min-height:43px;'+(!exact&&selectedMuscle===m?'border:2px solid #8df0bc;':'');b.onclick=()=>{selectedExactMuscle=null;selectedMuscle=m;renderMusclePicker()};buttons.append(b)});
  const picker=$('exercisePicker');picker.replaceChildren();
- MUSCLES[selectedMuscle].forEach(name=>{const b=document.createElement('button');b.className='secondary';b.textContent='＋ '+name;b.style.cssText='white-space:normal;min-height:52px;text-align:left';b.onclick=()=>addExerciseToMenu(name);picker.append(b)})
+ const hits=exact?Object.entries(MUSCLE_TARGETS):[];
+ const main=hits.filter(([,pair])=>pair[0].includes(exact)).map(([name])=>name);
+ const assist=hits.filter(([,pair])=>pair[1].includes(exact)&&!pair[0].includes(exact)).map(([name])=>name);
+ const choices=exact?[...main,...assist]:MUSCLES[selectedMuscle];
+ choices.forEach(name=>{const b=document.createElement('button');b.className='secondary';b.textContent='＋ '+name+(exact&&assist.includes(name)?'（補助）':'');b.style.cssText='white-space:normal;min-height:52px;text-align:left';b.onclick=()=>addExerciseToMenu(name);picker.append(b)})
 }
 $('addCustomExercise').onclick=()=>{const name=$('customExercise').value.trim();if(!name)return toast('種目名を入力してください');if(name.length>60)return toast('種目名は60文字以内');addExerciseToMenu(name);$('customExercise').value=''};
 renderMusclePicker();
@@ -242,6 +260,92 @@ function renderMenus(){
 function showPage(page){const b=document.querySelector(`[data-page="${page}"]`);if(b)b.click()}
 $('nextMenuItem').onclick=()=>{if(!activeMenu)return toast('メニュー画面から開始してください');if(activeIndex+1>=activeMenu.items.length){activeMenu=null;sessionRows.clear();refreshMenuProgress();return toast('メニューを終了しました')}chooseMenuItem(activeIndex+1)};
 renderMenus();
+
+const BACKUP_FORMAT='iron-log-backup';
+const baseExerciseValues=new Set(['ベンチプレス','スクワット','デッドリフト','ショルダープレス','ラットプルダウン','ダンベルカール']);
+const bounded=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+const int=(v,min,max)=>Number.isInteger(v)&&bounded(v,min,max);
+const isText=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
+const isObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const customNames=()=>{try{const data=JSON.parse(localStorage.getItem(EXKEY)||'[]');return Array.isArray(data)?[...new Set(data.filter(n=>isText(n,60)&&!baseExerciseValues.has(n)))]:[]}catch{return []}};
+function assertBackup(ok,message){if(!ok)throw new Error(message)}
+function readBackup(data){
+ const legacy=Array.isArray(data);
+ assertBackup(legacy||(isObj(data)&&data.format===BACKUP_FORMAT&&data.version===1),'対応していないファイルです。IRON LOGで保存したJSONを選んでください。');
+ const source=legacy?{records:data,menus:[],exercises:[]}:data;
+ assertBackup(Array.isArray(source.records)&&Array.isArray(source.menus)&&Array.isArray(source.exercises),'保存ファイルの形式が正しくありません。');
+ const records=source.records.map((r,i)=>{
+  assertBackup(isObj(r)&&isText(r.id,300)&&isText(r.exercise,200)&&typeof r.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.day)&&isText(r.time,100)&&Number.isFinite(Date.parse(r.time))&&bounded(r.weight,0,1000)&&int(r.reps,1,100)&&int(r.rir,0,4)&&typeof r.failed==='boolean'&&(r.memo===undefined||typeof r.memo==='string'),'記録 '+(i+1)+' 件目に読めない項目があります。');
+  return {id:r.id,day:r.day,time:r.time,exercise:r.exercise,weight:r.weight,reps:r.reps,rir:r.rir,failed:r.failed,memo:r.memo||''};
+ });
+ const menus=source.menus.map((m,i)=>{
+  assertBackup(isObj(m)&&isText(m.id,300)&&typeof m.name==='string'&&m.name.trim().length>0&&['','月','火','水','木','金','土','日'].includes(m.day)&&Array.isArray(m.items)&&m.items.length>0,'メニュー '+(i+1)+' 件目に読めない項目があります。');
+  return {id:m.id,name:m.name,day:m.day,items:m.items.map(item=>{
+   assertBackup(isObj(item)&&isText(item.exercise,200)&&int(item.sets,1,30)&&int(item.reps,1,100)&&bounded(item.weight,0,1000)&&int(item.rest,0,1200),'メニュー '+(i+1)+' 件目の種目が正しくありません。');
+   const {exercise,sets,reps,weight,rest}=item;return {exercise,sets,reps,weight,rest};
+  })};
+ });
+ assertBackup(source.exercises.every(n=>isText(n,60)),'追加種目の形式が正しくありません。');
+ return {records,menus,exercises:source.exercises.filter(n=>!baseExerciseValues.has(n))};
+}
+function withNewIds(current,incoming){
+ const used=new Set(current.map(x=>x.id));
+ return incoming.filter(x=>{if(used.has(x.id))return false;used.add(x.id);return true});
+}
+function saveBackupJson(){
+ const data={format:BACKUP_FORMAT,version:1,savedAt:new Date().toISOString(),records,menus,exercises:customNames()};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='iron-log-backup-'+today()+'.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),15000);
+ $('backupStatus').textContent='バックアップを書き出しました。ダウンロード先を確認してください。';
+}
+function writeImportedData(updates){
+ const prepared=updates.map(([key,value])=>[key,JSON.stringify(value),localStorage.getItem(key)]);
+ const written=[];
+ try{for(const [key,value,before] of prepared){localStorage.setItem(key,value);written.push([key,before])}}
+ catch(e){
+  let rollbackFailed=false;
+  for(const [key,before] of written.reverse()){
+   try{if(before===null)localStorage.removeItem(key);else localStorage.setItem(key,before)}catch{rollbackFailed=true}
+  }
+  if(rollbackFailed)throw new Error('保存できず、一部を元に戻せませんでした。元のバックアップファイルを保管してください。');
+  throw new Error('空き容量やブラウザの設定により復元できませんでした。今のデータは変更していません。');
+ }
+}
+$('backupSave').onclick=saveBackupJson;
+$('backupLoad').onclick=()=> $('backupFile').click();
+$('backupFile').onchange=async()=>{
+ const file=$('backupFile').files[0];
+ $('backupFile').value='';
+ if(!file)return;
+ const status=$('backupStatus');
+ try{
+  assertBackup(file.size<=8*1024*1024,'ファイルが大きすぎます（上限8MB）。');
+  let data;
+  try{data=JSON.parse((await file.text()).replace(/^\uFEFF/,''))}catch{throw new Error('JSONファイルを読み取れません。')}
+  const incoming=readBackup(data);
+  const addedRecords=withNewIds(records,incoming.records);
+  const addedMenus=withNewIds(menus,incoming.menus);
+  const currentNames=customNames();
+  const addedNames=[...new Set(incoming.exercises)].filter(n=>!currentNames.includes(n));
+  if(!addedRecords.length&&!addedMenus.length&&!addedNames.length){status.textContent='新しく追加できるデータはありません。今のデータは変更していません。';return}
+  const counts='記録 '+addedRecords.length+' 件・メニュー '+addedMenus.length+' 件・追加種目 '+addedNames.length+' 件';
+  if(!confirm(counts+'を追加します。既存データは上書きしません。よろしいですか？')){status.textContent='読み込みを取り消しました。';return}
+  const nextRecords=addedRecords.length?[...records,...addedRecords].sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)):records;
+  const nextMenus=[...menus,...addedMenus];
+  const updates=[];
+  if(addedRecords.length)updates.push([KEY,nextRecords]);
+  if(addedMenus.length)updates.push([MENUKEY,nextMenus]);
+  if(addedNames.length)updates.push([EXKEY,[...currentNames,...addedNames]]);
+  writeImportedData(updates);
+  records=nextRecords;menus=nextMenus;
+  const select=$('exercise');
+  for(const name of addedNames){if(!Array.from(select.options).some(o=>o.value===name))select.add(new Option(name,name))}
+  render();renderMenus();refreshMenuProgress();
+  status.textContent='追加しました：'+counts;
+ }catch(e){status.textContent=e instanceof Error?e.message:'復元できませんでした。'}
+};
+
 let voiceEnabled=true,recognition=null;
 function speak(message){if(!voiceEnabled||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='ja-JP';u.rate=1.05;speechSynthesis.speak(u)}catch{}}
 $('speakToggle').onclick=()=>{voiceEnabled=!voiceEnabled;$('speakToggle').textContent=voiceEnabled?'🔊 読み上げ ON':'🔇 読み上げ OFF';toast(voiceEnabled?'読み上げを有効にしました':'読み上げを停止しました');if(!voiceEnabled&&'speechSynthesis'in window)speechSynthesis.cancel()};
