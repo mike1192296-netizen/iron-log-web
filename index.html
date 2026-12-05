@@ -1,0 +1,207 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON LOG | Workout</title><style>
+:root{color-scheme:dark;--bg:#0b0d11;--panel:#171b22;--muted:#9aa3b2;--line:#303641;--accent:#d9ff55;--text:#f4f6f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Noto Sans JP',sans-serif}main{max-width:540px;margin:auto;padding:22px 16px 100px}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:24px;font-weight:900;letter-spacing:2px}.sub{font-size:11px;color:var(--accent);letter-spacing:2px}.date{font-size:12px;color:var(--muted)}h1{font-size:30px;line-height:1.15;margin:30px 0 6px}p{color:var(--muted);margin:0 0 20px;font-size:13px}.card{background:var(--panel);border:1px solid #262c35;border-radius:18px;padding:18px;margin-top:14px}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:1.5px;font-weight:700}.exercise{display:flex;gap:10px;margin:12px 0}select,input,textarea{background:#0e1117;border:1px solid var(--line);border-radius:10px;color:white;padding:13px;font:inherit;min-width:0}select{width:100%}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.metric{background:#0e1117;border-radius:14px;padding:14px 10px;text-align:center}.metric label{display:block;font-size:11px;color:var(--muted);margin-bottom:10px}.number{font-size:34px;font-weight:850;font-variant-numeric:tabular-nums}.unit{font-size:12px;color:var(--muted);margin-left:3px}.step{display:flex;gap:8px;margin-top:13px}.step button{flex:1;background:#2b3039;color:white;border:0;border-radius:9px;height:38px;font-size:19px}.primary{width:100%;height:60px;background:var(--accent);border:0;border-radius:13px;font-weight:900;color:#10140b;font-size:17px;cursor:pointer}.secondary{background:#282f39;border:0;color:white;padding:11px 13px;border-radius:10px;cursor:pointer}.tiny{font-size:12px;color:var(--muted)}.flex{display:flex;align-items:center;justify-content:space-between;gap:8px}.timer{font-size:45px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px;margin:8px 0}.timer.active{color:var(--accent)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.chip{background:#292e37;color:#dfe4e9;border:1px solid transparent;border-radius:8px;padding:8px 11px;font-size:12px}.chip.selected{border-color:var(--accent);color:var(--accent)}.rowitem{padding:12px 0;border-bottom:1px solid #2a3039;display:flex;justify-content:space-between;gap:8px;align-items:center}.rowitem:last-child{border:0}.weight{font-size:17px;font-weight:750}.success{color:var(--accent)}.fail{color:#ff9a86}textarea{width:100%;min-height:66px;resize:vertical;margin-top:8px}nav{position:fixed;bottom:0;left:0;right:0;background:#15191ff5;border-top:1px solid #343943;display:flex;justify-content:center;padding:8px 12px max(8px,env(safe-area-inset-bottom));z-index:5}nav>div{max-width:540px;display:flex;width:100%;gap:8px}nav button{flex:1;background:transparent;color:var(--muted);border:0;padding:9px;font-weight:700}nav button.on{color:var(--accent)}.hide{display:none}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0e1117;border-radius:12px;padding:15px}.stat strong{display:block;font-size:23px;margin-top:7px}.toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#d9ff55;color:#10140b;padding:12px 18px;border-radius:10px;font-weight:700;display:none;white-space:nowrap;z-index:10}button{touch-action:manipulation}button:active{opacity:.78}.toast{max-width:calc(100vw - 24px);width:max-content;white-space:normal;pointer-events:none}.rowitem>div,.flex>strong{min-width:0;overflow-wrap:anywhere}.rowitem>span{flex-shrink:0}#menuRows .rowitem{flex-wrap:wrap}#menuRows .rowitem>div:first-child{flex:1 1 210px}#menuRows .rowitem>div:last-child{flex:0 0 auto}#menuEditorRows .flex{flex-wrap:wrap}#todayRows,#historyRows{overflow-wrap:anywhere}nav button{min-width:0;padding-inline:2px}.toast{overflow-wrap:anywhere}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style></head><body><main><header class="top"><div><div class="sub">TRAIN SMARTER</div><div class="logo">IRON LOG<span style="color:var(--accent)">.</span></div></div><div class="date" id="date"></div></header>
+<section id="workout"><h1>今日も、積み上げる。</h1><p>セット記録は一瞬。成長は数字で追う。</p><div class="card"><div class="flex"><span class="eyebrow">NOW TRAINING</span><span class="tiny" id="setcount">本日 0 SETS</span></div><div class="exercise"><select id="exercise"><option>ベンチプレス</option><option>スクワット</option><option>デッドリフト</option><option>ショルダープレス</option><option>ラットプルダウン</option><option>ダンベルカール</option></select><button class="secondary" id="addExercise" title="種目追加">＋</button></div><div class="tiny" id="menuProgress" aria-live="polite"></div><div class="tiny" id="activeMenuInfo">メニュー未選択（自由記録）</div><button class="secondary" id="nextMenuItem" style="margin:8px 0">次の種目へ →</button><div class="tiny" id="previous">前回の記録：なし</div><div class="metrics"><div class="metric"><label>WEIGHT / 重量</label><div><span class="number" id="weight">60</span><span class="unit">kg</span></div><div class="step"><button data-field="weight" data-delta="-2.5">−2.5</button><button data-field="weight" data-delta="2.5">＋2.5</button></div><button class="secondary" id="editWeight" style="margin-top:8px">重量を直接入力</button></div><div class="metric"><label>REPS / 回数</label><div><span class="number" id="reps">10</span><span class="unit">回</span></div><div class="step"><button data-field="reps" data-delta="-1">−1</button><button data-field="reps" data-delta="1">＋1</button></div><button class="secondary" id="editReps" style="margin-top:8px">回数を直接入力</button></div></div><div class="flex"><span class="eyebrow">RIR / あと何回できた？</span><span class="tiny" id="rirLabel">2 回</span></div><div class="chips" id="rirChips"><button class="chip" data-rir="0">0</button><button class="chip" data-rir="1">1</button><button class="chip selected" data-rir="2">2</button><button class="chip" data-rir="3">3</button><button class="chip" data-rir="4">4+</button></div><textarea id="memo" placeholder="フォーム・感覚・失敗の理由をメモ（任意）"></textarea><div class="chips"><button class="chip" id="failToggle">失敗セットとして記録</button><button class="chip" id="voiceBtn">🎙 音声操作</button><button class="chip" id="speakToggle">🔊 読み上げ ON</button></div><div class="tiny" id="voiceStatus" aria-live="polite">マイクを押して「ベンチプレス100キロ8回」などと話せます</div><button class="primary" id="save" style="position:sticky;bottom:70px;z-index:5;box-shadow:0 8px 25px #0008">✓ セット完了・休憩開始</button></div><div class="card"><div class="flex"><span class="eyebrow">REST TIMER</span><span class="tiny">目標 <select id="restTarget" style="width:auto;padding:5px"><option value="60">60秒</option><option value="90" selected>90秒</option><option value="120">120秒</option><option value="180">180秒</option><option value="240">240秒</option></select></span></div><div class="timer" id="timer">01:30</div><div class="flex"><button class="secondary" id="timerStart">開始 / 停止</button><button class="secondary" id="timerReset">リセット</button><button class="secondary" id="timerExtend">＋30秒</button></div></div><div class="card"><div class="flex"><span class="eyebrow">TODAY'S SETS</span><button class="secondary" id="undo">直前を取り消す</button></div><div id="todayRows" class="tiny" style="margin-top:10px">まだ記録はありません</div></div></section>
+<section id="menus" class="hide"><h1>メニューを組む。</h1><p>曜日別・部位別のルーティンを作成し、記録画面へ呼び出せる。</p><div class="card"><div class="eyebrow">MENU EDITOR</div><input id="menuName" placeholder="メニュー名（例：胸・三頭）" style="width:100%;margin:10px 0"/><div class="flex"><select id="menuDay"><option value="">曜日指定なし</option><option>月</option><option>火</option><option>水</option><option>木</option><option>金</option><option>土</option><option>日</option></select><button class="secondary" id="newMenu">新規メニュー</button></div><div class="eyebrow" style="margin-top:14px">① 鍛える部位を選ぶ</div>
+<div id="muscleButtons" style="display:flex;gap:7px;flex-wrap:wrap;margin:10px 0"></div>
+<div class="eyebrow">② 種目をタップして追加</div>
+<div id="exercisePicker" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0"></div>
+<div style="display:flex;gap:6px;margin:10px 0"><input id="customExercise" placeholder="独自の種目名" style="min-width:0;flex:1"/><button class="secondary" id="addCustomExercise">追加</button></div>
+<div class="card" style="margin:14px 0;padding:14px">
+<div class="eyebrow">AUTO PROGRAM BUILDER</div><strong>おまかせメニュー作成</strong>
+<p class="tiny">目的・経験・時間・器具を選ぶと、種目とセット構成を自動で組みます。作成後は自由に編集できます。</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px">
+<label class="tiny">目的<select id="autoGoal" style="width:100%"><option value="hypertrophy">筋肥大</option><option value="strength">筋力アップ</option><option value="endurance">筋持久力</option></select></label>
+<label class="tiny">経験<select id="autoLevel" style="width:100%"><option value="beginner">初心者</option><option value="intermediate" selected>中級者</option><option value="advanced">上級者</option></select></label>
+<label class="tiny">トレーニング時間<select id="autoMinutes" style="width:100%"><option value="30">30分</option><option value="45">45分</option><option value="60" selected>60分</option><option value="90">90分</option></select></label>
+<label class="tiny">器具<select id="autoEquipment" style="width:100%"><option value="gym">ジム設備</option><option value="free">バーベル・ダンベル</option><option value="body">自重のみ</option></select></label>
+</div>
+<label class="tiny" style="display:block;margin-top:10px">対象部位<select id="autoMuscle" style="width:100%"><option>胸</option><option>背中</option><option>脚</option><option>肩</option><option>腕</option><option>腹</option><option>全身</option></select></label>
+<button class="primary" id="generateMenu" style="margin-top:12px">自動でメニューを組む</button>
+<div id="autoExplanation" class="tiny" aria-live="polite" style="margin-top:9px"></div>
+</div>
+<div class="eyebrow">③ 重量・回数・セット数を調整（順番も変更可）</div>
+<div id="menuEditorRows" style="margin:12px 0"></div><button class="secondary" id="addMenuItem" style="width:100%">＋ 種目を追加</button><button class="primary" id="saveMenu" style="margin-top:12px">メニューを保存</button></div><div class="card"><div class="eyebrow">SAVED MENUS</div><div id="menuRows"></div></div></section>
+<section id="history" class="hide"><h1>トレーニング履歴</h1><p>積み重ねたセットを確認。</p><div class="card"><div class="flex"><span class="eyebrow">ALL RECORDS</span><button class="secondary" id="export">JSON保存</button></div><div id="historyRows" style="margin-top:12px"></div></div></section>
+<section id="analysis" class="hide"><h1>数字は嘘をつかない。</h1><p>記録に基づく簡易分析。</p><div class="card"><div class="statgrid"><div class="stat"><span class="eyebrow">TOTAL SETS</span><strong id="statSets">0</strong></div><div class="stat"><span class="eyebrow">TOTAL VOLUME</span><strong id="statVolume">0 kg</strong></div><div class="stat"><span class="eyebrow">EST. 1RM</span><strong id="stat1rm">—</strong></div><div class="stat"><span class="eyebrow">WORKOUT DAYS</span><strong id="statDays">0</strong></div></div><p style="margin-top:14px;margin-bottom:0">推定1RMはEpley式（重量 × (1 + 回数 / 30)）を使用。参考値であり実測最大重量とは異なります。</p></div></section></main>
+<nav><div><button data-page="menus">▦ メニュー</button><button class="on" data-page="workout">● 記録</button><button data-page="history">▤ 履歴</button><button data-page="analysis">▥ 分析</button></div></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id);const KEY='ironlog_records_v1';const EXKEY='ironlog_exercises_v1';let records=[],weight=60,reps=10,rir=2,failed=false,deadline=null,remaining=90,timerId=null;try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch{records=[]}try{for(const name of JSON.parse(localStorage.getItem(EXKEY)||'[]'))if(name&&!Array.from($('exercise').options).some(o=>o.value===name))$('exercise').add(new Option(name,name))}catch{}const today=()=>new Date().toLocaleDateString('sv-SE');$('date').textContent=new Date().toLocaleDateString('ja-JP',{month:'short',day:'numeric',weekday:'short'});let toastId;function toast(t){clearTimeout(toastId);$('toast').textContent=t;$('toast').style.display='block';toastId=setTimeout(()=>$('toast').style.display='none',1900)}function storeValue(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{toast('保存できません。空き容量やブラウザの保存設定を確認してください');return false}}
+function commitRecords(next){if(!storeValue(KEY,next))return false;records=next;return true}
+function fmtTime(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function updateTimer(){if(deadline!==null){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(remaining<=0){deadline=null;clearInterval(timerId);timerId=null;toast('休憩終了！');speak('休憩終了です。次のセットを始めましょう');if(navigator.vibrate)navigator.vibrate([180,90,180])}}$('timer').textContent=fmtTime(remaining);$('timer').classList.toggle('active',deadline!==null)}function startTimer(seconds){clearInterval(timerId);remaining=seconds;if(seconds<=0){deadline=null;timerId=null;updateTimer();return}deadline=Date.now()+seconds*1000;updateTimer();timerId=setInterval(updateTimer,250)}function stopTimer(){if(deadline!==null){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));deadline=null;clearInterval(timerId);timerId=null}updateTimer()}$('editWeight').onclick=()=>{const v=prompt('重量（kg）',String(weight));if(v===null)return;const n=v.trim()===''?NaN:Number(v);if(!Number.isFinite(n)||n<0||n>1000)return toast('0〜1000kgで入力してください');weight=Math.round(n*4)/4;updateNumbers()};
+$('editReps').onclick=()=>{const v=prompt('回数',String(reps));if(v===null)return;const n=Number(v);if(!Number.isInteger(n)||n<1||n>100)return toast('1〜100回で入力してください');reps=n;updateNumbers()};
+function updateNumbers(){$('weight').textContent=Number(weight.toFixed(2));$('reps').textContent=reps;$('rirLabel').textContent=rir===4?'4 回以上':rir+' 回'}function updatePrevious(load=false){let old=records.filter(r=>r.exercise===$('exercise').value).at(-1);$('previous').textContent=old?`前回：${old.weight}kg × ${old.reps}回${old.failed?'（失敗）':''}`:'前回の記録：なし';if(load&&old){weight=old.weight;reps=old.reps;updateNumbers()}}function row(r){let d=new Date(r.time).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});let el=document.createElement('div');el.className='rowitem';let left=document.createElement('div');let head=document.createElement('div');head.className='weight';head.textContent=`${r.weight} kg × ${r.reps} 回`;let sub=document.createElement('div');sub.className='tiny';sub.textContent=`${r.exercise} · ${d} · RIR ${r.rir}`;left.append(head,sub);if(r.memo){let note=document.createElement('div');note.className='tiny';note.textContent=r.memo;left.append(note)}let status=document.createElement('span');status.className=r.failed?'fail':'success';status.textContent=r.failed?'失敗':'完了';el.append(left,status);return el}function render(){let t=records.filter(r=>r.day===today());$('setcount').textContent=`本日 ${t.length} SETS`;$('todayRows').replaceChildren(...t.slice().reverse().map(row));if(!t.length)$('todayRows').textContent='まだ記録はありません';$('historyRows').replaceChildren(...records.slice().reverse().map(row));if(!records.length)$('historyRows').textContent='まだ記録はありません';$('statSets').textContent=records.length;$('statVolume').textContent=Math.round(records.reduce((a,r)=>a+r.weight*r.reps,0)).toLocaleString('ja-JP')+' kg';let valid=records.filter(r=>!r.failed&&r.reps>=1&&r.reps<=12);$('stat1rm').textContent=valid.length?Math.max(...valid.map(r=>r.weight*(1+r.reps/30))).toFixed(1)+' kg':'—';$('statDays').textContent=new Set(records.map(r=>r.day)).size;updatePrevious()}
+document.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{if(b.dataset.field==='weight')weight=Math.min(1000,Math.max(0,Math.round((weight+Number(b.dataset.delta))*4)/4));else reps=Math.min(100,Math.max(1,reps+Number(b.dataset.delta)));updateNumbers()});document.querySelectorAll('[data-rir]').forEach(b=>b.onclick=()=>{rir=Number(b.dataset.rir);document.querySelectorAll('[data-rir]').forEach(c=>c.classList.toggle('selected',c===b));updateNumbers()});$('failToggle').onclick=()=>{failed=!failed;$('failToggle').classList.toggle('selected',failed)};function saveSet(){
+ const matched=activeMenu&&activeMenu.items[activeIndex].exercise===$('exercise').value;
+ const record={id:Date.now()+'-'+Math.random().toString(36).slice(2),day:today(),time:new Date().toISOString(),exercise:$('exercise').value,weight,reps,rir,failed,memo:$('memo').value.trim()};
+ if(!commitRecords([...records,record]))return false;
+ if(matched){sessionRows.set(record.id,activeIndex);completedMenuSets[activeIndex]=(completedMenuSets[activeIndex]||0)+1}
+ $('memo').value='';failed=false;$('failToggle').classList.remove('selected');
+ startTimer(Number($('restTarget').value));render();refreshMenuProgress();
+ toast(matched&&completedMenuSets[activeIndex]===activeMenu.items[activeIndex].sets?'目標セット完了！ '+(activeIndex+1===activeMenu.items.length?'メニューを終了できます':'次の種目へ進めます'):'セットを記録しました');return true
+}
+$('save').onclick=saveSet;
+$('undo').onclick=()=>{let i=records.map(r=>r.day).lastIndexOf(today());if(i<0)return toast('取り消す記録がありません');const id=records[i].id;
+ if(!commitRecords(records.filter((_,j)=>j!==i)))return;
+ if(sessionRows.has(id)){const index=sessionRows.get(id);completedMenuSets[index]=Math.max(0,(completedMenuSets[index]||0)-1);sessionRows.delete(id)}
+ render();refreshMenuProgress();toast('直前のセットを取り消しました')};
+$('exercise').onchange=()=>{updatePrevious(true);refreshMenuProgress()};
+$('addExercise').onclick=()=>{let name=prompt('追加する種目名');if(!name||!name.trim())return;name=name.trim().slice(0,60);const names=Array.from($('exercise').options,o=>o.value);
+ if(!names.includes(name)){if(!storeValue(EXKEY,[...names,name]))return;$('exercise').add(new Option(name,name))}
+ $('exercise').value=name;updatePrevious(true);refreshMenuProgress()};
+$('timerStart').onclick=()=>deadline!==null?stopTimer():startTimer(remaining||Number($('restTarget').value));$('timerReset').onclick=()=>{stopTimer();remaining=Number($('restTarget').value);updateTimer()};$('timerExtend').onclick=()=>{if(deadline!==null)deadline+=30000;else remaining+=30;updateTimer()};$('restTarget').onchange=()=>{if(deadline===null){remaining=Number($('restTarget').value);updateTimer()}};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('on',x===b));for(const p of ['workout','menus','history','analysis'])$(p).classList.toggle('hide',p!==b.dataset.page);render()});$('export').onclick=()=>{let blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ironlog-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const MENUKEY='ironlog_menus_v1';
+const sessionRows=new Map();let menus=[],editingMenuId=null,menuItems=[],activeMenu=null,activeIndex=0,completedMenuSets={},selectedMuscle='胸';
+try{menus=JSON.parse(localStorage.getItem(MENUKEY)||'[]');if(!Array.isArray(menus))menus=[]}catch{menus=[]}
+function commitMenus(next){if(!storeValue(MENUKEY,next))return false;menus=next;return true}
+const MUSCLES={
+'胸':['ベンチプレス','インクラインベンチプレス','ダンベルベンチプレス','インクラインダンベルプレス','ダンベルフライ','ケーブルクロスオーバー','ペックデック','ディップス','プッシュアップ'],
+'背中':['デッドリフト','懸垂','ラットプルダウン','ベントオーバーロウ','シーテッドロウ','ワンハンドダンベルロウ','Tバーロウ','ストレートアームプルダウン'],
+'脚':['スクワット','フロントスクワット','レッグプレス','ブルガリアンスクワット','ランジ','レッグエクステンション','レッグカール','ルーマニアンデッドリフト','カーフレイズ'],
+'肩':['ショルダープレス','ダンベルショルダープレス','サイドレイズ','フロントレイズ','リアレイズ','フェイスプル','アップライトロウ'],
+'腕':['バーベルカール','ダンベルカール','ハンマーカール','プリーチャーカール','トライセプスプレスダウン','スカルクラッシャー','フレンチプレス','ナローベンチプレス'],
+'腹':['クランチ','ケーブルクランチ','レッグレイズ','ハンギングレッグレイズ','アブローラー','プランク','ロシアンツイスト'],
+'全身':['クリーン','スナッチ','スラスター','ケトルベルスイング','バーピー','ファーマーズウォーク']
+};
+function addExerciseToMenu(name){if(!name)return;menuItems.push({exercise:name,sets:3,reps:10,weight:60,rest:90});menuEditor();toast(name+'を追加しました')}
+function renderMusclePicker(){
+ const buttons=$('muscleButtons');buttons.replaceChildren();
+ Object.keys(MUSCLES).forEach(m=>{const b=document.createElement('button');b.className='secondary';b.textContent=m;b.style.cssText='flex:1 0 21%;min-height:43px;'+(selectedMuscle===m?'border:2px solid #8df0bc;':'');b.onclick=()=>{selectedMuscle=m;renderMusclePicker()};buttons.append(b)});
+ const picker=$('exercisePicker');picker.replaceChildren();
+ MUSCLES[selectedMuscle].forEach(name=>{const b=document.createElement('button');b.className='secondary';b.textContent='＋ '+name;b.style.cssText='white-space:normal;min-height:52px;text-align:left';b.onclick=()=>addExerciseToMenu(name);picker.append(b)})
+}
+$('addCustomExercise').onclick=()=>{const name=$('customExercise').value.trim();if(!name)return toast('種目名を入力してください');if(name.length>60)return toast('種目名は60文字以内');addExerciseToMenu(name);$('customExercise').value=''};
+renderMusclePicker();
+
+const AUTO_EXERCISES={
+ gym:{
+ '胸':['ベンチプレス','インクラインダンベルプレス','ペックデック','ケーブルクロスオーバー','プッシュアップ'],
+ '背中':['ラットプルダウン','シーテッドロウ','ワンハンドダンベルロウ','ストレートアームプルダウン','懸垂'],
+ '脚':['スクワット','レッグプレス','ルーマニアンデッドリフト','レッグカール','カーフレイズ'],
+ '肩':['ダンベルショルダープレス','サイドレイズ','リアレイズ','フェイスプル'],
+ '腕':['バーベルカール','トライセプスプレスダウン','ハンマーカール','スカルクラッシャー'],
+ '腹':['ケーブルクランチ','ハンギングレッグレイズ','アブローラー','プランク'],
+ '全身':['スクワット','ベンチプレス','ラットプルダウン','ルーマニアンデッドリフト','ショルダープレス']
+ },
+ free:{
+ '胸':['ベンチプレス','ダンベルベンチプレス','インクラインダンベルプレス','ダンベルフライ'],
+ '背中':['デッドリフト','ベントオーバーロウ','ワンハンドダンベルロウ','ルーマニアンデッドリフト'],
+ '脚':['スクワット','ブルガリアンスクワット','ルーマニアンデッドリフト','ランジ','カーフレイズ'],
+ '肩':['ダンベルショルダープレス','サイドレイズ','リアレイズ','フロントレイズ'],
+ '腕':['バーベルカール','ダンベルカール','ハンマーカール','フレンチプレス'],
+ '腹':['アブローラー','レッグレイズ','ロシアンツイスト','プランク'],
+ '全身':['スクワット','ダンベルベンチプレス','ベントオーバーロウ','ルーマニアンデッドリフト','ダンベルショルダープレス']
+ },
+ body:{
+ '胸':['プッシュアップ','ワイドプッシュアップ','ナロープッシュアップ','膝つきプッシュアップ'],
+ '背中':['リバーススノーエンジェル','スーパーマン','バックエクステンション'],
+ '脚':['自重スクワット','リバースランジ','ブルガリアンスクワット','ヒップリフト','片脚カーフレイズ'],
+ '肩':['パイクプッシュアップ','壁倒立キープ','アームサークル'],
+ '腕':['ナロープッシュアップ','ダイヤモンドプッシュアップ','プランクアップダウン'],
+ '腹':['クランチ','レッグレイズ','プランク','ロシアンツイスト','デッドバグ'],
+ '全身':['自重スクワット','プッシュアップ','リバースランジ','スーパーマン','プランク']
+ }
+};
+$('generateMenu').onclick=()=>{
+ const goal=$('autoGoal').value,level=$('autoLevel').value,minutes=Number($('autoMinutes').value),equipment=$('autoEquipment').value,muscle=$('autoMuscle').value;
+ const candidates=AUTO_EXERCISES[equipment][muscle];
+ const baseSets=level==='beginner'?2:level==='advanced'?4:3;
+ const reps=goal==='strength'?5:goal==='endurance'?15:10;
+ const rest=goal==='strength'?180:goal==='endurance'?60:90;
+ const approxSetTime=goal==='strength'?240:goal==='endurance'?105:150;
+ const targetSets=Math.max(2,Math.floor((minutes*60-360)/approxSetTime));
+ const count=Math.min(candidates.length,Math.max(1,Math.floor(targetSets/baseSets)));
+ menuItems=candidates.slice(0,count).map((exercise,i)=>({
+ exercise,sets:Math.max(1,Math.min(baseSets, targetSets-i*baseSets)),
+ reps,weight:0,rest
+ }));
+ // Exclude a trailing item if the estimated time budget leaves no sets.
+ menuItems=menuItems.filter(x=>x.sets>0);
+ editingMenuId=null;
+ $('menuName').value=muscle+'・'+({hypertrophy:'筋肥大',strength:'筋力',endurance:'持久力'}[goal])+' '+minutes+'分';
+ $('autoExplanation').textContent=`${muscle}：${menuItems.length}種目・合計${menuItems.reduce((a,x)=>a+x.sets,0)}セットを提案。重量は未設定（0kg）です。運動経験・疲労に合わせて調整してください。`;
+ menuEditor();toast('メニュー案を作成しました。内容を確認して保存してください');
+};
+function menuItemDefault(){return {exercise:$('exercise').value,sets:3,reps:10,weight:60,rest:90}}
+function menuEditor(){
+ const holder=$('menuEditorRows');holder.replaceChildren();
+ menuItems.forEach((it,i)=>{
+ const wrap=document.createElement('div');wrap.className='card';wrap.style.margin='8px 0';wrap.style.padding='12px';
+ const head=document.createElement('div');head.className='flex';
+ const title=document.createElement('strong');title.textContent=`${i+1}. ${it.exercise}`;
+ const del=document.createElement('button');del.className='secondary';del.textContent='削除';del.onclick=()=>{menuItems.splice(i,1);menuEditor()};
+ const up=document.createElement('button');up.className='secondary';up.textContent='↑';up.disabled=i===0;up.onclick=()=>{[menuItems[i-1],menuItems[i]]=[menuItems[i],menuItems[i-1]];menuEditor()};
+ const down=document.createElement('button');down.className='secondary';down.textContent='↓';down.disabled=i===menuItems.length-1;down.onclick=()=>{[menuItems[i+1],menuItems[i]]=[menuItems[i],menuItems[i+1]];menuEditor()};
+ const moves=document.createElement('div');moves.style.cssText='display:flex;gap:4px';moves.append(up,down,del);head.append(title,moves);
+ const sel=document.createElement('select');sel.style.margin='9px 0';for(const o of $('exercise').options)sel.add(new Option(o.value,o.value));for(const group of Object.values(MUSCLES))for(const name of group)if(!Array.from(sel.options).some(o=>o.value===name))sel.add(new Option(name,name));if(!Array.from(sel.options).some(o=>o.value===it.exercise))sel.add(new Option(it.exercise,it.exercise));sel.value=it.exercise;sel.onchange=()=>{it.exercise=sel.value;title.textContent=(i+1)+'. '+it.exercise};
+ const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px';
+ [['sets','セット数',1,30,1],['reps','目標回数',1,100,1],['weight','重量 kg',0,1000,0.5],['rest','休憩 秒',0,1200,15]].forEach(([key,label,min,max,step])=>{
+ const box=document.createElement('label');box.className='tiny';box.textContent=label;
+ const inp=document.createElement('input');inp.type='number';inp.min=min;inp.max=max;inp.step=step;inp.value=it[key];inp.style.width='100%';inp.oninput=()=>it[key]=inp.value===''?NaN:Number(inp.value);box.append(inp);grid.append(box)
+ });wrap.append(head,sel,grid);holder.append(wrap)
+ })
+}
+$('newMenu').onclick=()=>{editingMenuId=null;$('menuName').value='';$('menuDay').value='';menuItems=[];menuEditor();toast('新規メニューを編集中')};
+$('addMenuItem').onclick=()=>{menuItems.push(menuItemDefault());menuEditor()};
+$('saveMenu').onclick=()=>{
+ const name=$('menuName').value.trim();if(!name)return toast('メニュー名を入力してください');
+ if(!menuItems.length)return toast('種目を1つ以上追加してください');
+ const valid=menuItems.every(x=>x.exercise&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=30&&Number.isInteger(x.reps)&&x.reps>=1&&x.reps<=100&&Number.isFinite(x.weight)&&x.weight>=0&&x.weight<=1000&&Number.isInteger(x.rest)&&x.rest>=0&&x.rest<=1200);
+ if(!valid)return toast('セット数・重量・休憩時間を確認してください');
+ const menu={id:editingMenuId||String(Date.now()),name,day:$('menuDay').value,items:menuItems.map(x=>({...x}))};
+ const next=menus.slice(),index=next.findIndex(x=>x.id===menu.id);if(index>=0)next[index]=menu;else next.push(menu);if(!commitMenus(next))return;
+ editingMenuId=menu.id;renderMenus();toast('メニューを保存しました')
+};
+function refreshMenuProgress(){
+const next=$('nextMenuItem');next.hidden=!activeMenu;next.style.outline='';next.textContent='次の種目へ →';
+if(!activeMenu){$('menuProgress').textContent='';$('activeMenuInfo').textContent='メニュー未選択（自由記録）';return}
+const item=activeMenu.items[activeIndex],done=completedMenuSets[activeIndex]||0;
+const matched=$('exercise').value===item.exercise;
+$('menuProgress').textContent=matched?`進行状況：${done}/${item.sets}セット完了`:'自由記録中（メニューには加算しません）';
+$('activeMenuInfo').textContent=`${activeMenu.name}｜${activeIndex+1}/${activeMenu.items.length}種目｜${item.exercise}｜目標 ${item.sets}セット × ${item.reps}回`;
+const last=activeIndex+1===activeMenu.items.length;if(last)next.textContent='メニューを終了';
+if(done>=item.sets)next.style.outline='2px solid #8df0bc'
+}
+function chooseMenuItem(i){
+ if(!activeMenu||i<0||i>=activeMenu.items.length)return;
+ activeIndex=i;$('nextMenuItem').style.outline='';const it=activeMenu.items[i];refreshMenuProgress();if(!Array.from($('exercise').options).some(o=>o.value===it.exercise))$('exercise').add(new Option(it.exercise,it.exercise));setExercise(it.exercise);weight=it.weight;reps=it.reps;updateNumbers();
+ const rest=$('restTarget');if(!Array.from(rest.options).some(o=>Number(o.value)===it.rest))rest.add(new Option(it.rest+'秒',String(it.rest)));rest.value=String(it.rest);if(deadline===null){remaining=it.rest;updateTimer()}
+ refreshMenuProgress();
+}
+function renderMenus(){
+ const holder=$('menuRows');holder.replaceChildren();
+ if(!menus.length)holder.textContent='保存済みメニューはありません';
+ menus.forEach(menu=>{
+ const box=document.createElement('div');box.className='rowitem';
+ const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=menu.name+(menu.day?'（'+menu.day+'曜）':'');const sub=document.createElement('div');sub.className='tiny';sub.textContent=menu.items.map(x=>x.exercise+' '+x.sets+'×'+x.reps).join(' / ');info.append(strong,sub);
+ const actions=document.createElement('div');actions.style.cssText='display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end';
+ [['開始',()=>{activeMenu=menu;completedMenuSets={};sessionRows.clear();chooseMenuItem(0);showPage('workout');toast(menu.name+'を開始しました')}],['編集',()=>{editingMenuId=menu.id;$('menuName').value=menu.name;$('menuDay').value=menu.day||'';menuItems=menu.items.map(x=>({...x}));menuEditor()}],['削除',()=>{if(!confirm('「'+menu.name+'」を削除しますか？'))return;if(!commitMenus(menus.filter(x=>x.id!==menu.id)))return;if(editingMenuId===menu.id)$('newMenu').click();if(activeMenu?.id===menu.id){activeMenu=null;sessionRows.clear();refreshMenuProgress()}renderMenus()}]].forEach(([name,fn])=>{const b=document.createElement('button');b.className='secondary';b.textContent=name;b.onclick=fn;actions.append(b)});
+ box.append(info,actions);holder.append(box)
+ })
+}
+function showPage(page){const b=document.querySelector(`[data-page="${page}"]`);if(b)b.click()}
+$('nextMenuItem').onclick=()=>{if(!activeMenu)return toast('メニュー画面から開始してください');if(activeIndex+1>=activeMenu.items.length){activeMenu=null;sessionRows.clear();refreshMenuProgress();return toast('メニューを終了しました')}chooseMenuItem(activeIndex+1)};
+renderMenus();
+let voiceEnabled=true,recognition=null;
+function speak(message){if(!voiceEnabled||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='ja-JP';u.rate=1.05;speechSynthesis.speak(u)}catch{}}
+$('speakToggle').onclick=()=>{voiceEnabled=!voiceEnabled;$('speakToggle').textContent=voiceEnabled?'🔊 読み上げ ON':'🔇 読み上げ OFF';toast(voiceEnabled?'読み上げを有効にしました':'読み上げを停止しました');if(!voiceEnabled&&'speechSynthesis'in window)speechSynthesis.cancel()};
+function voiceStatus(t){$('voiceStatus').textContent=t}
+function setExercise(name){name=name.trim();if(!name)return false;const opts=Array.from($('exercise').options),exact=opts.find(o=>o.value===name);const partial=opts.filter(o=>o.value.includes(name)||name.includes(o.value));const found=exact||(partial.length===1&&partial[0]);if(!found)return false;const changed=$('exercise').value!==found.value;$('exercise').value=found.value;updatePrevious(changed);refreshMenuProgress();return true}
+function normalizeNumber(t){const digits='〇一二三四五六七八九',units={十:10,百:100,千:1000};return t.normalize('NFKC').replace(/零/g,'〇').replace(/[〇一二三四五六七八九十百千0-9]+(?=(?:[.点][〇一二三四五六七八九0-9]+)?\s*(?:kg|キロ|回|秒|レップ))/gi,seq=>{
+ if(!/[十百千]/.test(seq))return [...seq].map(c=>digits.includes(c)?digits.indexOf(c):c).join('');
+ let sum=0,n='';for(const c of seq){if(units[c]){sum+=(n===''?1:Number(n))*units[c];n=''}else n+=digits.includes(c)?digits.indexOf(c):c}return String(sum+Number(n))}).replace(/(?:点|\.)([〇一二三四五六七八九0-9]+)(?=\s*(?:kg|キロ))/gi,(_,ds)=>'.'+[...ds].map(c=>digits.includes(c)?digits.indexOf(c):c).join(''))}
+function parseVoice(raw){let t=normalizeNumber(raw).replace(/[，、。]/g,' ').replace(/キログラム|キロ/g,'kg').replace(/レップス|レップ/g,'回');voiceStatus('認識：「'+raw+'」');
+if(/前回|前の記録/.test(t)){const old=records.filter(r=>r.exercise===$('exercise').value).at(-1);const msg=old?`前回の${old.exercise}は${old.weight}キロ、${old.reps}回です`:'この種目の前回記録はありません';toast(msg);speak(msg);return}
+if(/(あと|延長|追加).*?(\d+)\s*秒/.test(t)){const n=Number(t.match(/(あと|延長|追加).*?(\d+)\s*秒/)[2]);if(n>0&&n<=600){if(deadline!==null)deadline+=n*1000;else remaining+=n;updateTimer();toast(n+'秒延長しました');speak(n+'秒延長しました')}return}
+if(/(タイマー|休憩).*(停止|ストップ)/.test(t)){stopTimer();toast('タイマーを停止しました');speak('停止しました');return}
+if(/(タイマー|休憩).*(開始|スタート)/.test(t)){startTimer(remaining||Number($('restTarget').value));toast('タイマー開始');speak('タイマーを開始しました');return}
+const shouldSave=/セット(終了|完了|記録)|記録して|保存して/.test(t);
+if(/(次の種目|種目変更|種目は)/.test(t)){const name=t.replace(/^.*?(次の種目|種目変更|種目は)[、：:\s]*/,'').trim();if(!name&&activeMenu){$('nextMenuItem').click();return}if(setExercise(name)){toast(name+'に変更しました');speak(name+'に変更しました')}else{toast('種目が見つかりません');speak('種目が見つかりません')}return}
+let changed=false;const wm=t.match(/(-?\d+(?:\.\d+)?)\s*kg/i),rm=t.match(/(-?\d+(?:\.\d+)?)\s*回/);
+if((wm&&(+wm[1]<0||+wm[1]>1000))||(rm&&(!Number.isInteger(+rm[1])||+rm[1]<1||+rm[1]>100))){toast('重量は0〜1000kg、回数は1〜100回で入力してください');return}
+const ex=Array.from($('exercise').options).sort((a,b)=>b.value.length-a.value.length).find(o=>t.includes(o.value));if(ex){setExercise(ex.value);changed=true}
+if(wm){weight=Math.round(Number(wm[1])*4)/4;changed=true}if(rm){reps=Number(rm[1]);changed=true}
+if(/潰れ|失敗|上がらなかった/.test(t)){failed=true;$('failToggle').classList.add('selected');changed=true}
+if(changed){updateNumbers();if(/潰れ|失敗|フォーム|痛み|違和感/.test(t))$('memo').value+=($('memo').value?' ':'')+raw}if(shouldSave){if(saveSet())speak('セットを記録しました');return}if(changed){toast('音声内容を入力しました。確認後にセット完了');speak(`${$('exercise').value}、${weight}キロ、${reps}回。入力しました`)}else{$('memo').value+=($('memo').value?' ':'')+raw;toast('メモに追加しました');speak('メモに追加しました')}
+}
+$('voiceBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){voiceStatus('音声認識非対応です。Chrome等でお試しください');return toast('このブラウザは音声認識非対応です')}if(recognition){recognition.stop();return}recognition=new SR();recognition.lang='ja-JP';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onresult=e=>parseVoice(e.results[0][0].transcript);recognition.onerror=e=>{voiceStatus('音声認識エラー：'+e.error);toast('マイクの権限・接続を確認してください')};recognition.onend=()=>{recognition=null;$('voiceBtn').textContent='🎙 音声操作'};try{recognition.start();$('voiceBtn').textContent='■ 音声停止';voiceStatus('聞き取り中…');toast('音声を聞き取っています')}catch{recognition=null;toast('音声入力を開始できません')}};updateNumbers();updateTimer();updatePrevious(true);render();refreshMenuProgress();})();
+</script></body></html>
